@@ -14,12 +14,24 @@ const app = express();
 app.use(cors({ origin: "*" }));
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URL)
-  .then(async () => {
-    console.log("✅ DB Connected");
-    await seedProducts();
-  })
-  .catch(err => console.log(err));
+// cached connection عشان Vercel serverless
+let isConnected = false;
+
+const connectDB = async () => {
+  if (isConnected) return;
+  await mongoose.connect(process.env.MONGO_URL, {
+    serverSelectionTimeoutMS: 10000,
+    socketTimeoutMS: 45000,
+  });
+  isConnected = true;
+  console.log("✅ DB Connected");
+  await seedProducts();
+};
+
+app.use(async (req, res, next) => {
+  await connectDB();
+  next();
+});
 
 app.get("/", (req, res) => {
   res.send("API is working 🚀");
@@ -27,8 +39,5 @@ app.get("/", (req, res) => {
 
 app.post("/login", login);
 app.use("/products", productRoutes);
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 
 export default app;
