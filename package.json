@@ -2,14 +2,14 @@
   "name": "mora",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
+  "main": "index.js",
   
 
 "scripts": {
   "start": "node index.js",
 
 
-    "dev": "nodemon server.js"
+    "dev": "nodemon index.js"
   },
   "keywords": [],
   "author": "",

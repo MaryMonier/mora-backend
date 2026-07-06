@@ -1,13 +1,7 @@
 import Product from "../models/Product.js";
 import SaleLog from "../models/SaleLog.js";
 
-const DEFAULT_PRODUCTS = [
-  "بوكيه", "مرايه", "هوايه هاند ميد", "هوايه خشب لصحاب العروسه",
-  "شمسيه", "كوليه", "انسيال", "حلق", "نضاره",
-  "روب 3 قطع (نوع 1)", "روب 3 قطع (نوع 2)", "روب 2 قطعه",
-  "روب قطعه واحده", "طقم داخلي", "بصمه كتب كتاب",
-  "سليبر", "روب عريس اسود", "مبخره"
-];
+const DEFAULT_PRODUCTS = [];
 
 export const seedProducts = async () => {
   for (const name of DEFAULT_PRODUCTS) {

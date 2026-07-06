@@ -25,7 +25,7 @@ const connectDB = async () => {
   });
   isConnected = true;
   console.log("✅ DB Connected");
-  await seedProducts();
+  // await seedProducts();
 };
 
 app.use(async (req, res, next) => {
