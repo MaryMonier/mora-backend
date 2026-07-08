@@ -1,19 +1,6 @@
 import Product from "../models/Product.js";
 import SaleLog from "../models/SaleLog.js";
 
-const DEFAULT_PRODUCTS = [];
-
-export const seedProducts = async () => {
-  for (const name of DEFAULT_PRODUCTS) {
-    await Product.findOneAndUpdate(
-      { name },
-      { $setOnInsert: { name, quantity: 0 } },
-      { upsert: true, new: true }
-    );
-  }
-  console.log("✅ Products seeded");
-};
-
 export const getProducts = async (req, res) => {
   try {
     const products = await Product.find().sort({ name: 1 });

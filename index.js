@@ -5,7 +5,6 @@ import cors from "cors";
 
 import productRoutes from "./routes/productRoutes.js";
 import { login } from "./controllers/authController.js";
-import { seedProducts } from "./controllers/productController.js";
 
 dotenv.config();
 
@@ -25,7 +24,6 @@ const connectDB = async () => {
   });
   isConnected = true;
   console.log("✅ DB Connected");
-  // await seedProducts();
 };
 
 app.use(async (req, res, next) => {
@@ -39,5 +37,14 @@ app.get("/", (req, res) => {
 
 app.post("/login", login);
 app.use("/products", productRoutes);
+
+
+if (process.env.VERCEL !== "1") {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+  });
+}
+
 
 export default app;
